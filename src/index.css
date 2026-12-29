@@ -2152,3 +2152,12 @@ body,
 .language-switch button:focus-visible { outline: 2px solid #F5F5F0; outline-offset: 2px; }
 .mission-intro { margin: 0 0 12px; line-height: 1.5; }
 :lang(ru) .vector-card-label { overflow-wrap: anywhere; }
+.fork-credit {
+  border-top: 1px solid var(--border-panel);
+  padding-top: 10px;
+  color: var(--bone-muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+.fork-credit a { color: var(--sovereign-gold); text-underline-offset: 3px; }
+.fork-credit p { margin: 4px 0 0; }

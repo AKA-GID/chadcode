@@ -312,6 +312,13 @@ export const ArcadeHUD: React.FC<ArcadeHUDProps> = ({
           )}
         </div>
       </div>
+      <footer className="fork-credit">
+        {ru ? 'Форк ' : 'Fork of '}
+        <a href="https://github.com/vanta-jack/chadcode" target="_blank" rel="noopener noreferrer">ChadCode</a>
+        {ru ? ' · Автор оригинала ' : ' · Created by '}
+        <a href="https://github.com/vanta-jack" target="_blank" rel="noopener noreferrer">@vanta-jack</a>
+        <p lang="en">Thanks for making cybersecurity this interactive xD</p>
+      </footer>
     </header>
   );
 };
