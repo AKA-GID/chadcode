@@ -1,3 +1,5 @@
+// RU / EN localization
+import { useRussian } from "../language";
 import React, { useEffect, useState } from 'react';
 import type { Choice } from '../types/scenario';
 import type { GamePhase } from '../hooks/useGameEngine';
@@ -44,6 +46,7 @@ export const ActionDeck: React.FC<ActionDeckProps> = ({
   onHoverTick,
   onRestart,
 }) => {
+  const ru = useRussian();
   const [spinnerIndex, setSpinnerIndex] = useState<number>(0);
   const [barIndex, setBarIndex] = useState<number>(0);
   const [humanDotIndex, setHumanDotIndex] = useState<number>(0);
@@ -82,7 +85,7 @@ export const ActionDeck: React.FC<ActionDeckProps> = ({
       const target = event.target as HTMLElement | null;
       if (
         target &&
-        (target.tagName === 'INPUT' ||
+        ((target.closest('.language-switch') && (event.key === 'Enter' || event.key === ' ')) || target.tagName === 'INPUT' ||
           target.tagName === 'SELECT' ||
           target.tagName === 'TEXTAREA')
       ) {
@@ -90,7 +93,7 @@ export const ActionDeck: React.FC<ActionDeckProps> = ({
       }
 
       if (phase === 'READY') {
-        if (event.key === 'Enter' || event.key === ' ' || event.key === 's' || event.key === 'S') {
+        if (event.key === 'Enter' || event.key === ' ' || event.key.toLowerCase() === 'ы' || event.key === 's' || event.key === 'S') {
           event.preventDefault();
           onStartGame();
         }
@@ -98,7 +101,7 @@ export const ActionDeck: React.FC<ActionDeckProps> = ({
       }
 
       if (phase === 'ENDED') {
-        if (event.key === 'r' || event.key === 'R' || event.key === 'Enter') {
+        if (event.key.toLowerCase() === 'к' || event.key === 'r' || event.key === 'R' || event.key === 'Enter') {
           event.preventDefault();
           onRestart();
         }
@@ -112,6 +115,7 @@ export const ActionDeck: React.FC<ActionDeckProps> = ({
         '2': 1,
         '3': 2,
         '4': 3,
+        ф: 0, Ф: 0, и: 1, И: 1, с: 2, С: 2, в: 3, В: 3,
         a: 0,
         A: 0,
         b: 1,
@@ -138,11 +142,11 @@ export const ActionDeck: React.FC<ActionDeckProps> = ({
     return (
       <section
         className="action-deck-section"
-        aria-label="Mission staging gate"
+        aria-label={ru ? "Подготовка к миссии" : "Mission staging gate"}
       >
         <div className="action-deck-header">
           <span className="deck-instruction">
-            Mission briefing ready [Review objectives above before initiating timer]
+            {ru ? "Прочитай задание перед стартом" : "Mission briefing ready [Review objectives above before initiating timer]"}
           </span>
         </div>
 
@@ -150,7 +154,7 @@ export const ActionDeck: React.FC<ActionDeckProps> = ({
           <div className="ready-banner-info">
             <span className="ready-banner-sigil">◆</span>
             <span>
-              Watchdog scanner is dormant. Timer initiates upon operator authorization.
+              {ru ? "Отсчёт начнётся, когда ты запустишь миссию." : "Watchdog scanner is dormant. Timer initiates upon operator authorization."}
             </span>
           </div>
 
@@ -162,8 +166,8 @@ export const ActionDeck: React.FC<ActionDeckProps> = ({
             autoFocus
           >
             <span className="btn-bracket">[</span>
-            <span className="btn-label">INITIATE MISSION // START</span>
-            <span className="btn-subtext">[Enter or Space]</span>
+            <span className="btn-label">{ru ? "НАЧАТЬ МИССИЮ" : "INITIATE MISSION // START"}</span>
+            <span className="btn-subtext">{ru ? "[Enter или пробел]" : "[Enter or Space]"}</span>
             <span className="btn-bracket">]</span>
           </button>
         </div>
@@ -176,11 +180,11 @@ export const ActionDeck: React.FC<ActionDeckProps> = ({
     return (
       <section
         className="action-deck-section"
-        aria-label="Tactical deck awaiting human operator resolution"
+        aria-label={ru ? "Ожидание решения" : "Tactical deck awaiting human operator resolution"}
       >
         <div className="action-deck-header">
           <span className="deck-instruction">
-            Choice committed // Operator evaluating impact
+            {ru ? "Ответ принят. Оператор оценивает последствия" : "Choice committed // Operator evaluating impact"}
           </span>
         </div>
 
@@ -190,7 +194,7 @@ export const ActionDeck: React.FC<ActionDeckProps> = ({
               {ASCII_SPINNER_FRAMES[spinnerIndex]}
             </span>
             <span className="waiting-headline human-thinking-headline">
-              {HUMAN_THINKING_DOTS[humanDotIndex]}
+              {ru ? 'Оператор думает' + '.'.repeat(humanDotIndex) : HUMAN_THINKING_DOTS[humanDotIndex]}
             </span>
           </div>
 
@@ -199,7 +203,7 @@ export const ActionDeck: React.FC<ActionDeckProps> = ({
           </div>
 
           <p className="waiting-subtext">
-            Simulating human operator code inspection and AST diff evaluation (4–8s deliberate jitter).
+            {ru ? "Оператор проверяет изменения в коде. Это займёт 4–8 секунд." : "Simulating human operator code inspection and AST diff evaluation (4–8s deliberate jitter)."}
           </p>
         </div>
       </section>
@@ -211,11 +215,11 @@ export const ActionDeck: React.FC<ActionDeckProps> = ({
     return (
       <section
         className="action-deck-section"
-        aria-label="Tactical deck resolving operator consequence"
+        aria-label={ru ? "Результат проверки" : "Tactical deck resolving operator consequence"}
       >
         <div className="action-deck-header">
           <span className="deck-instruction">
-            Operator verdict delivered // Consequence active
+            {ru ? "Проверка завершена" : "Operator verdict delivered // Consequence active"}
           </span>
         </div>
 
@@ -225,7 +229,7 @@ export const ActionDeck: React.FC<ActionDeckProps> = ({
               {ASCII_SPINNER_FRAMES[spinnerIndex]}
             </span>
             <span className="waiting-headline">
-              Verdict delivered // Processing impact
+              {ru ? "Обновляем показатели" : "Verdict delivered // Processing impact"}
             </span>
           </div>
 
@@ -234,7 +238,7 @@ export const ActionDeck: React.FC<ActionDeckProps> = ({
           </div>
 
           <p className="waiting-subtext">
-            Operator Dave evaluated your PR diff. Metrics updated and audit consequences committed to terminal history.
+            {ru ? "Оператор проверил код. Результаты записаны в журнал." : "Operator Dave evaluated your PR diff. Metrics updated and audit consequences committed to terminal history."}
           </p>
         </div>
       </section>
@@ -246,11 +250,11 @@ export const ActionDeck: React.FC<ActionDeckProps> = ({
     return (
       <section
         className="action-deck-section"
-        aria-label="Tactical deck awaiting next turn"
+        aria-label={ru ? "Подготовка хода" : "Tactical deck awaiting next turn"}
       >
         <div className="action-deck-header">
           <span className="deck-instruction">
-            Tactical vector locked // Synchronizing environment
+            {ru ? "Подготовка следующего хода" : "Tactical vector locked // Synchronizing environment"}
           </span>
         </div>
 
@@ -259,7 +263,7 @@ export const ActionDeck: React.FC<ActionDeckProps> = ({
             <span className="waiting-ascii-glyph" aria-hidden="true">
               {ASCII_SPINNER_FRAMES[spinnerIndex]}
             </span>
-            <span className="waiting-headline">Waiting for next turn...</span>
+            <span className="waiting-headline">{ru ? "Ждём следующий ход…" : "Waiting for next turn..."}</span>
           </div>
 
           <div className="waiting-ascii-progress" aria-hidden="true">
@@ -267,7 +271,7 @@ export const ActionDeck: React.FC<ActionDeckProps> = ({
           </div>
 
           <p className="waiting-subtext">
-            Streaming AST &amp; audit telemetry. Action choices will unlock once the situation analysis completes.
+            {ru ? "Варианты ответа появятся после анализа ситуации." : "Streaming AST & audit telemetry. Action choices will unlock once the situation analysis completes."}
           </p>
         </div>
       </section>
@@ -278,11 +282,11 @@ export const ActionDeck: React.FC<ActionDeckProps> = ({
   return (
     <section
       className="action-deck-section"
-      aria-label="Hyperforma vector action deck"
+      aria-label={ru ? "Варианты ответа" : "Hyperforma vector action deck"}
     >
       <div className="action-deck-header">
         <span className="deck-instruction">
-          Select tactical vector [Press 1–4 or click prism to commit]
+          {ru ? "Выбери действие кликом или клавишами 1–4" : "Select tactical vector [Press 1–4 or click prism to commit]"}
         </span>
       </div>
 

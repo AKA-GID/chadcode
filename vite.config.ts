@@ -8,6 +8,14 @@ export default defineConfig({
     outDir: 'dist',
     assetsDir: 'assets',
     sourcemap: false,
+    // Keep the bilingual game's built-in stories separate from the UI.
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('/src/data/scenarios/')) return 'stories';
+        },
+      },
+    },
   },
   preview: {
     allowedHosts: true,

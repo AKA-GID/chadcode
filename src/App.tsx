@@ -1,3 +1,6 @@
+// RU / EN localization
+import { russianScenario, translateView } from "./data/localize";
+import { useRussian } from "./language";
 import React, { useCallback, useEffect, useState } from 'react';
 import { useGameEngine } from './hooks/useGameEngine';
 import { useSound } from './hooks/useSound';
@@ -11,7 +14,10 @@ import { StatusHudOverlay } from './components/StatusHudOverlay';
 import { ConceptUnlockToast } from './components/ConceptUnlockToast';
 
 export const App: React.FC = () => {
-  const engine = useGameEngine('scenario-1');
+  const ru = useRussian();
+  const original = useGameEngine('scenario-1');
+  const localized = React.useMemo(() => russianScenario(original.scenario), [original.scenario]);
+  const engine = ru ? translateView(original, localized) : original;
   const sound = useSound();
   const [byokOpen, setByokOpen] = useState<boolean>(false);
   const [statusHudOpen, setStatusHudOpen] = useState<boolean>(false);
@@ -90,7 +96,7 @@ export const App: React.FC = () => {
           {/* Column 1 / Tab 1: Menu & Mission Operations */}
           <section
             className={`tri-column tri-column-menu ${activeTab === 'menu' ? 'tab-visible' : 'tab-hidden'}`}
-            aria-label="Menu and Mission Operations"
+            aria-label={ru ? "Меню миссии" : "Menu and Mission Operations"}
           >
             <ArcadeHUD
               scenario={engine.scenario}
@@ -116,7 +122,7 @@ export const App: React.FC = () => {
           {/* Column 2 / Tab 2: Situation (Diegetic Terminal Buffer) */}
           <section
             className={`tri-column tri-column-situation ${activeTab === 'situation' ? 'tab-visible' : 'tab-hidden'}`}
-            aria-label="Current Situation and Terminal Buffer"
+            aria-label={ru ? "Ситуация и терминал" : "Current Situation and Terminal Buffer"}
           >
             <TerminalBuffer
               scenario={engine.scenario}
@@ -137,7 +143,7 @@ export const App: React.FC = () => {
           {/* Column 3 / Tab 3: Choose Answer / Action Deck */}
           <section
             className={`tri-column tri-column-action ${activeTab === 'action' ? 'tab-visible' : 'tab-hidden'}`}
-            aria-label="Choose Tactical Vector"
+            aria-label={ru ? "Выбор действия" : "Choose Tactical Vector"}
           >
             <ActionDeck
               choices={engine.currentTurn.choices}

@@ -115,7 +115,8 @@ export function useGameEngine(initialScenarioId: string = 'scenario-1') {
       let loaded: Scenario =
         FALLBACK_SCENARIOS[targetId] ?? FALLBACK_SCENARIOS['scenario-1'];
 
-      try {
+      // RU / EN portable build uses the bundled scenarios on file URLs.
+      if (window.location.protocol !== 'file:') try {
         const res = await fetch(`./scenarios/${targetId}.json`, {
           cache: 'no-cache',
         });

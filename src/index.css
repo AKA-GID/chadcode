@@ -2139,3 +2139,16 @@ body,
     animation: none !important;
   }
 }
+
+/* RU / EN language controls */
+.brand-line, .language-switch { display: flex; align-items: center; }
+.brand-line { gap: 12px; flex-wrap: wrap; }
+.language-switch { border: 1px solid var(--border-panel); }
+.language-switch button {
+  background: #000; color: #F5F5F0; padding: 6px 9px;
+  font: 700 12px 'JetBrains Mono', monospace; border: 0; cursor: pointer;
+}
+.language-switch button[aria-pressed="true"] { background: #E5A93C; color: #000; }
+.language-switch button:focus-visible { outline: 2px solid #F5F5F0; outline-offset: 2px; }
+.mission-intro { margin: 0 0 12px; line-height: 1.5; }
+:lang(ru) .vector-card-label { overflow-wrap: anywhere; }

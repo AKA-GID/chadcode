@@ -1,3 +1,5 @@
+// RU / EN localization
+import { useRussian } from "../language";
 import React from 'react';
 import type { OperatorMetrics, Scenario } from '../types/scenario';
 import type { GamePhase } from '../hooks/useGameEngine';
@@ -31,6 +33,7 @@ export const StatusHudOverlay: React.FC<StatusHudOverlayProps> = ({
   unlockedConceptIds = [],
   runUnlockedConceptIds = [],
 }) => {
+  const ru = useRussian();
   const isCriticalTime = phase === 'ACTIVE' && timerSec <= 5;
   const formattedTime = `00:${String(Math.max(0, timerSec)).padStart(2, '0')}`;
 
@@ -52,13 +55,13 @@ export const StatusHudOverlay: React.FC<StatusHudOverlayProps> = ({
   return (
     <>
       {/* Floating Top-Middle Capsule Pill Button */}
-      <aside className="status-pill-top-bar" aria-label="Status HUD floating pill">
+      <aside className="status-pill-top-bar" aria-label={ru ? "Панель состояния" : "Status HUD floating pill"}>
         <button
           type="button"
           className={`status-pill-btn ${isCriticalTime ? 'status-pill-critical' : ''} ${isOpen ? 'status-pill-open' : ''}`}
           onClick={onToggle}
           aria-expanded={isOpen}
-          aria-label="Toggle Mission Status and Telemetry HUD"
+          aria-label={ru ? "Показать или скрыть показатели" : "Toggle Mission Status and Telemetry HUD"}
         >
           {/* Mini circular progress indicator */}
           <div className="pill-mini-timer-wrap">
@@ -78,14 +81,14 @@ export const StatusHudOverlay: React.FC<StatusHudOverlayProps> = ({
             </svg>
           </div>
 
-          <span className="pill-turn-text">T{String(turnNumber).padStart(2, '0')}</span>
+          <span className="pill-turn-text">{ru ? 'Х' : 'T'}{String(turnNumber).padStart(2, '0')}</span>
           <span className="pill-divider">│</span>
           <span className={`pill-time-text ${isCriticalTime ? 'pill-time-critical' : ''}`}>
             {formattedTime}
           </span>
           <span className="pill-divider">│</span>
           <span className="pill-heat-text" style={{ color: metrics.heat >= 60 ? '#D9383A' : '#F5F5F0' }}>
-            H:{metrics.heat}%
+            {ru ? 'П' : 'H'}:{metrics.heat}%
           </span>
           <span className="pill-chevron" aria-hidden="true">
             {isOpen ? '▲' : '▼'}
@@ -100,10 +103,10 @@ export const StatusHudOverlay: React.FC<StatusHudOverlayProps> = ({
             <div className="status-hud-header">
               <div className="status-hud-badge-title">
                 <span className="hud-status-sigil">◆</span>
-                <span className="hud-status-title">MISSION STATUS // TELEMETRY OVERLAY</span>
+                <span className="hud-status-title">{ru ? "ХОД МИССИИ" : "MISSION STATUS // TELEMETRY OVERLAY"}</span>
               </div>
               <button type="button" className="hud-btn hud-btn-close-sm" onClick={onToggle}>
-                Dismiss [Esc]
+                {ru ? "Закрыть [Esc]" : "Dismiss [Esc]"}
               </button>
             </div>
 
@@ -133,18 +136,18 @@ export const StatusHudOverlay: React.FC<StatusHudOverlayProps> = ({
               </svg>
               <div className="showcase-readout">
                 <span className="showcase-caption">
-                  {phase === 'READY' ? 'Timer (Armed)' : 'Time remaining'}
+                  {phase === 'READY' ? (ru ? 'Таймер' : 'Timer (Armed)') : (ru ? 'Осталось' : 'Time remaining')}
                 </span>
                 <span className="showcase-digits">{formattedTime}</span>
                 <span className="showcase-sub">
-                  Turn {String(turnNumber).padStart(2, '0')} / {totalTurns} · {scenario.targetSystem}
+                  {ru ? "Ход" : "Turn"} {String(turnNumber).padStart(2, '0')} / {totalTurns} · {scenario.targetSystem}
                 </span>
               </div>
             </div>
 
             {/* 5-Node Constellation Grid */}
             <div className="status-constellation-box">
-              <div className="status-box-label">5-Node Mission Trajectory:</div>
+              <div className="status-box-label">{ru ? "Этапы миссии" : "5-Node Mission Trajectory:"}</div>
               <div className="status-nodes-list">
                 {scenario.constellationNodes.map((nodeLabel, idx) => {
                   const currentNodeNum = idx + 1;
@@ -171,15 +174,15 @@ export const StatusHudOverlay: React.FC<StatusHudOverlayProps> = ({
             {/* 3 Telemetry Metrics */}
             <div className="status-metrics-row">
               <div className="status-metric-cell">
-                <span className="status-metric-name">Stealth</span>
+                <span className="status-metric-name">{ru ? "Скрытность" : "Stealth"}</span>
                 <span className="status-metric-val">{metrics.stealth}%</span>
               </div>
               <div className={`status-metric-cell ${metrics.heat >= 60 ? 'status-cell-danger' : ''}`}>
-                <span className="status-metric-name">Heat</span>
+                <span className="status-metric-name">{ru ? "Подозрение" : "Heat"}</span>
                 <span className="status-metric-val">{metrics.heat}%</span>
               </div>
               <div className="status-metric-cell">
-                <span className="status-metric-name">Code Quality</span>
+                <span className="status-metric-name">{ru ? "Качество кода" : "Code Quality"}</span>
                 <span className="status-metric-val">{metrics.codeQuality}%</span>
               </div>
             </div>
@@ -188,7 +191,7 @@ export const StatusHudOverlay: React.FC<StatusHudOverlayProps> = ({
             {scenario.concepts && scenario.concepts.length > 0 && (
               <div className="status-concepts-box">
                 <div className="status-box-label">
-                  Classified Concepts: {scenario.concepts.filter(c => runUnlockedConceptIds.includes(c.id)).length}/{scenario.concepts.length} Unlocked
+                  {ru ? "Достижения:" : "Classified Concepts:"} {scenario.concepts.filter(c => runUnlockedConceptIds.includes(c.id)).length}/{scenario.concepts.length} {ru ? "открыто" : "Unlocked"}
                 </div>
                 <div className="status-concepts-list">
                   {scenario.concepts.map((concept) => {
@@ -211,10 +214,10 @@ export const StatusHudOverlay: React.FC<StatusHudOverlayProps> = ({
                         <span className="status-concept-code">{concept.code}</span>
                         <span className="status-concept-status">
                           {isUnlockedRun
-                            ? '[ACQUIRED — DECRYPTS AT DEBRIEF]'
+                            ? (ru ? '[ПОЛУЧЕНО — ДЕТАЛИ В ФИНАЛЕ]' : '[ACQUIRED — DECRYPTS AT DEBRIEF]')
                             : isUnlockedAny
-                            ? '[PREVIOUSLY DISCOVERED]'
-                            : `[ENCRYPTED] ${concept.hint}`}
+                            ? (ru ? '[УЖЕ ОТКРЫТО]' : '[PREVIOUSLY DISCOVERED]')
+                            : (ru ? `[ЗАКРЫТО] ${concept.hint}` : `[ENCRYPTED] ${concept.hint}`)}
                         </span>
                       </div>
                     );

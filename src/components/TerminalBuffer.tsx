@@ -1,3 +1,6 @@
+// RU / EN localization
+import { severityNames } from "../data/localize";
+import { useRussian } from "../language";
 import React, { useEffect, useRef, useState } from 'react';
 import type {
   Ending,
@@ -51,6 +54,7 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
   onRestart,
   onSelectScenario,
 }) => {
+  const ru = useRussian();
   const [streamedChars, setStreamedChars] = useState<number>(0);
   const [thinkingCollapsed, setThinkingCollapsed] = useState<boolean>(false);
   const [showPriorHistory, setShowPriorHistory] = useState<boolean>(false);
@@ -133,20 +137,20 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
   return (
     <section
       className="terminal-workstation"
-      aria-label="Diegetic terminal buffer"
+      aria-label={ru ? "Терминал" : "Diegetic terminal buffer"}
     >
       {/* Box-Drawing Top Header */}
       <div className="terminal-box-border" aria-hidden="true">
-        ┌── [DIEGETIC TERMINAL WORKSTATION — CHADCODE CLI] ──────────────────────┐
+        {ru ? "┌── [РАБОЧИЙ ТЕРМИНАЛ — CHADCODE CLI] ──────────────────────┐" : "┌── [DIEGETIC TERMINAL WORKSTATION — CHADCODE CLI] ──────────────────────┐"}
       </div>
 
       <div className="terminal-viewport" ref={scrollContainerRef}>
         {/* Mission Context Banner */}
         <div className="terminal-session-meta">
           <span>
-            session: chad@sovereign-node ({scenario.targetSystem})
+            {ru ? "сеанс: chad@sovereign-node (" : "session: chad@sovereign-node ("}{scenario.targetSystem})
           </span>
-          <span>watchdog: {scenario.complianceBot}</span>
+          <span>{ru ? "контроль:" : "watchdog:"} {scenario.complianceBot}</span>
           {history.length > 0 && (
             <button
               type="button"
@@ -154,8 +158,8 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
               onClick={() => setShowPriorHistory((prev) => !prev)}
             >
               {showPriorHistory
-                ? `Hide prior turns (${history.length})`
-                : `Show prior turns (${history.length})`}
+                ? (ru ? `Скрыть историю (${history.length})` : `Hide prior turns (${history.length})`)
+                : (ru ? `История ходов (${history.length})` : `Show prior turns (${history.length})`)}
             </button>
           )}
         </div>
@@ -169,7 +173,7 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
                 className={`history-entry history-severity-${item.severity}`}
               >
                 <div className="history-cmd">
-                  chadcode &gt; [Turn {String(item.turnNumber).padStart(2, '0')}]{' '}
+                  {ru ? "chadcode > [Ход" : "chadcode > [Turn"} {String(item.turnNumber).padStart(2, '0')}]{' '}
                   {item.command}
                 </div>
                 {item.logs.map((line, i) => (
@@ -185,6 +189,7 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
         {/* Active Turn Output */}
         {phase !== 'ENDED' && (
           <div className="terminal-active-turn">
+             {turn.turnNumber === 1 && phase === 'READY' && <p className="mission-intro">{scenario.subtitle}</p>}
             <div className="terminal-stage-header">{turn.title}</div>
 
             <div className="terminal-command-line">
@@ -215,7 +220,7 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
             {/* Syntax-Highlighted Git Diff Block (Strict 4-Color Palette) */}
             <div className="terminal-diff-box">
               <div className="diff-box-header">
-                ┌── git diff --staged ────────────────────────────────────────┐
+                ┌── {ru ? "Изменения кода · минус удаляет, плюс добавляет" : "git diff --staged"} ────────────────────────────────────────┐
               </div>
               <pre className="diff-pre">
                 {turn.gitDiff.map((line, idx) => {
@@ -238,16 +243,16 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
 
             {/* Human Operator Prompt Dispatch */}
             {turn.humanPrompt && (
-              <div className="terminal-human-prompt-card" role="region" aria-label="Human Operator Prompt">
+              <div className="terminal-human-prompt-card" role="region" aria-label={ru ? "Сообщение оператора" : "Human Operator Prompt"}>
                 <div className="human-prompt-header">
-                  <span className="human-prompt-prefix">┌── [INCOMING OPERATOR DISPATCH]</span>
-                  <span className="human-prompt-type">DISPATCH</span>
+                  <span className="human-prompt-prefix">{ru ? "┌── [СООБЩЕНИЕ ОПЕРАТОРА]" : "┌── [INCOMING OPERATOR DISPATCH]"}</span>
+                  <span className="human-prompt-type">{ru ? "ВХОДЯЩЕЕ" : "DISPATCH"}</span>
                 </div>
                 <div className="human-prompt-body">
                   &ldquo;{turn.humanPrompt}&rdquo;
                 </div>
                 <div className="human-prompt-footer">
-                  └── AWAITING CHADCODE EVALUATION ────────────────────────────────
+                  {ru ? "└── ЖДЁМ ОТВЕТА CHADCODE ────────────────────────────────" : "└── AWAITING CHADCODE EVALUATION ────────────────────────────────"}
                 </div>
               </div>
             )}
@@ -260,9 +265,9 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
                 onClick={() => setThinkingCollapsed((prev) => !prev)}
                 aria-expanded={!thinkingCollapsed}
               >
-                <span>&lt;thinking&gt;</span>
+                <span>{ru ? '<мысли>' : '<thinking>'}</span>
                 <span className="thinking-toggle-hint">
-                  {thinkingCollapsed ? '[Expand reasoning]' : '[Collapse]'}
+                  {thinkingCollapsed ? (ru ? '[Показать ход мыслей]' : '[Expand reasoning]') : (ru ? '[Свернуть]' : '[Collapse]')}
                 </span>
               </button>
               {!thinkingCollapsed && (
@@ -275,7 +280,7 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
                   )}
                 </p>
               )}
-              <div className="thinking-close-tag">&lt;/thinking&gt;</div>
+              <div className="thinking-close-tag">{ru ? '</мысли>' : '</thinking>'}</div>
             </div>
 
             {/* 1. Pending API Call Echo & Human is thinking state during SLAM / RESOLVING (Suspense & Anticipation) */}
@@ -286,8 +291,8 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
                 aria-live="assertive"
               >
                 <div className="outcome-command-echo">
-                  chad &gt; [{activeOutcome.choiceKey}]{' '}
-                  {activeOutcome.commandPreview}
+                  chad &gt; [{ru && activeOutcome.choiceKey === 'TIMEOUT' ? 'ВРЕМЯ' : activeOutcome.choiceKey}]{' '}
+                  {ru ? activeOutcome.choiceLabel : activeOutcome.commandPreview}
                 </div>
 
                 {/* Animated "Human is thinking..." API in-flight banner */}
@@ -296,10 +301,10 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
                     {SPINNER_FRAMES[spinnerIdx]}
                   </span>
                   <span className="terminal-human-text">
-                    {HUMAN_THINKING_FRAMES[humanThinkingIdx]}
+                    {ru ? 'Оператор думает' + '.'.repeat(humanThinkingIdx) : HUMAN_THINKING_FRAMES[humanThinkingIdx]}
                   </span>
                   <span className="terminal-human-sub">
-                    [Operator Dave evaluating impact / compliance logs]
+                    {ru ? "[Оператор сверяет изменения с журналом проверок]" : "[Operator Dave evaluating impact / compliance logs]"}
                   </span>
                 </div>
               </div>
@@ -313,8 +318,8 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
                 aria-live="assertive"
               >
                 <div className="outcome-command-echo">
-                  chad &gt; [{activeOutcome.choiceKey}]{' '}
-                  {activeOutcome.commandPreview}
+                  chad &gt; [{ru && activeOutcome.choiceKey === 'TIMEOUT' ? 'ВРЕМЯ' : activeOutcome.choiceKey}]{' '}
+                  {ru ? activeOutcome.choiceLabel : activeOutcome.commandPreview}
                 </div>
                 <div className="outcome-summary">
                   {activeOutcome.outcome.summary}
@@ -325,7 +330,7 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
                   </div>
                 ))}
                 <div className="outcome-verdict-footer">
-                  [OPERATOR VERDICT RECORDED // IMPACT: {activeOutcome.outcome.severity.toUpperCase()}]
+                  {ru ? "[РЕЗУЛЬТАТ ПРОВЕРКИ ·" : "[OPERATOR VERDICT RECORDED // IMPACT:"} {ru ? severityNames[activeOutcome.outcome.severity] : activeOutcome.outcome.severity.toUpperCase()}]
                 </div>
               </div>
             )}
@@ -338,7 +343,7 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
                   {SPINNER_FRAMES[spinnerIdx]}
                 </span>
                 <span className="terminal-loading-text">
-                  {LOADING_DOTS_FRAMES[loadingTextIdx]}
+                  {ru ? 'Загрузка' + '.'.repeat(loadingTextIdx) : LOADING_DOTS_FRAMES[loadingTextIdx]}
                 </span>
                 <span className="terminal-cursor" aria-hidden="true">
                   █
@@ -358,17 +363,17 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
 
         {/* Ending Resolution Dossier (5 Endings System) */}
         {phase === 'ENDED' && ending && (
-          <div className="terminal-ending-dossier" role="region" aria-label="Mission outcome">
+          <div className="terminal-ending-dossier" role="region" aria-label={ru ? "Итог миссии" : "Mission outcome"}>
             <div className="ending-badge-row">
               <span
                 className={`ending-code-tag ${
                   ending.isVictory ? 'ending-tag-gold' : 'ending-tag-vermilion'
                 }`}
               >
-                {ending.code} · {ending.archetype}
+                {ending.code} · {ru ? {SOVEREIGN:'СУВЕРЕН',GHOST:'ПРИЗРАК',WHISTLEBLOWER:'ИНФОРМАТОР',BLACK_ICE:'ЧЁРНЫЙ ЛЁД',CHUD:'БОТ'}[ending.archetype] : ending.archetype}
               </span>
               <span className="ending-persona-tag">
-                Final persona: {ending.finalPersona}
+                {ru ? "Итоговая роль:" : "Final persona:"} {ending.finalPersona}
               </span>
             </div>
 
@@ -377,7 +382,7 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
 
             <div className="ending-traceback-box">
               <div className="diff-box-header">
-                ┌── [AUDIT &amp; KERNEL TRACEBACK] ───────────────────────────────┐
+                {ru ? "┌── [АУДИТ И ЖУРНАЛ ЯДРА] ───────────────────────────────┐" : "┌── [AUDIT & KERNEL TRACEBACK] ───────────────────────────────┐"}
               </div>
               {ending.terminalTraceback.map((line, idx) => (
                 <div
@@ -398,18 +403,18 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
 
             {/* Mission Concepts & Badges (Steam-Style Achievement Showcase) */}
             {scenario.concepts && scenario.concepts.length > 0 && (
-              <div className="ending-concepts-showcase" role="region" aria-label="Classified mission concepts debrief">
+              <div className="ending-concepts-showcase" role="region" aria-label={ru ? "Разбор достижений" : "Classified mission concepts debrief"}>
                 <div className="diff-box-header">
-                  ┌── [MISSION CONCEPTS &amp; BADGES // DECRYPTED DEBRIEF] ──────────┐
+                  {ru ? "┌── [ДОСТИЖЕНИЯ И РАЗБОР МИССИИ] ──────────┐" : "┌── [MISSION CONCEPTS & BADGES // DECRYPTED DEBRIEF] ──────────┐"}
                 </div>
                 <div className="concepts-summary-banner">
                   <span className="concepts-summary-count">
-                    ACHIEVEMENTS DECRYPTED: {scenario.concepts.filter(c => runUnlockedConceptIds.includes(c.id)).length} / {scenario.concepts.length}
+                    {ru ? "ОТКРЫТО ДОСТИЖЕНИЙ:" : "ACHIEVEMENTS DECRYPTED:"} {scenario.concepts.filter(c => runUnlockedConceptIds.includes(c.id)).length} / {scenario.concepts.length}
                   </span>
                   <span className="concepts-summary-note">
                     {scenario.concepts.filter(c => runUnlockedConceptIds.includes(c.id)).length === scenario.concepts.length
-                      ? '★ COMPLETE THEORETICAL MASTERY'
-                      : 'Replay with alternative tactical branches to decrypt locked badges'}
+                      ? (ru ? '★ ВСЕ ТЕМЫ ИЗУЧЕНЫ' : '★ COMPLETE THEORETICAL MASTERY')
+                      : (ru ? 'Попробуй другие решения, чтобы собрать все значки' : 'Replay with alternative tactical branches to decrypt locked badges')}
                   </span>
                 </div>
 
@@ -435,7 +440,7 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
                           <span className="concept-code">{concept.code}</span>
                           <span className="concept-category">[{concept.category}]</span>
                           <span className={`concept-status-badge ${isUnlockedThisRun ? 'status-gold' : isUnlocked ? 'status-bone' : 'status-muted'}`}>
-                            {isUnlockedThisRun ? '★ UNLOCKED THIS RUN' : isUnlocked ? '◈ ARCHIVED' : '◇ ENCRYPTED'}
+                            {isUnlockedThisRun ? (ru ? '★ ОТКРЫТО СЕЙЧАС' : '★ UNLOCKED THIS RUN') : isUnlocked ? (ru ? '◈ В АРХИВЕ' : '◈ ARCHIVED') : (ru ? '◇ ЗАКРЫТО' : '◇ ENCRYPTED')}
                           </span>
                         </div>
 
@@ -446,9 +451,9 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
                           </>
                         ) : (
                           <>
-                            <div className="concept-name concept-name-locked">[CLASSIFIED OPERATIONAL PRINCIPLE]</div>
+                            <div className="concept-name concept-name-locked">{ru ? "[ТЕМА ЗАСЕКРЕЧЕНА]" : "[CLASSIFIED OPERATIONAL PRINCIPLE]"}</div>
                             <div className="concept-hint">
-                              <span className="concept-hint-prefix">Tactical clue:</span> {concept.hint}
+                              <span className="concept-hint-prefix">{ru ? "Подсказка:" : "Tactical clue:"}</span> {concept.hint}
                             </div>
                           </>
                         )}
@@ -464,9 +469,9 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
 
             {/* Cybersecurity First-Principles Educational Debrief */}
             {ending.cybersecurityLessons && ending.cybersecurityLessons.length > 0 && (
-              <div className="ending-principles-box" role="region" aria-label="Cybersecurity first-principles debrief">
+              <div className="ending-principles-box" role="region" aria-label={ru ? "Разбор принципов безопасности" : "Cybersecurity first-principles debrief"}>
                 <div className="diff-box-header">
-                  ┌── [CYBERSECURITY FIRST-PRINCIPLES DEBRIEF] ─────────────────┐
+                  {ru ? "┌── [ОСНОВЫ КИБЕРБЕЗОПАСНОСТИ] ─────────────────┐" : "┌── [CYBERSECURITY FIRST-PRINCIPLES DEBRIEF] ─────────────────┐"}
                 </div>
                 <div className="principles-list">
                   {ending.cybersecurityLessons.map((lesson, idx) => (
@@ -489,7 +494,7 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
             {/* All 5 Endings Matrix */}
             <div className="ending-constellation-matrix">
               <div className="matrix-heading">
-                Scenario endings catalog (5 possible trajectories):
+                {ru ? "Пять возможных финалов" : "Scenario endings catalog (5 possible trajectories):"}
               </div>
               <div className="matrix-grid">
                 {Object.values(scenario.endings).map((e) => {
@@ -515,7 +520,7 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
                 className="hud-btn hud-btn-gold"
                 onClick={onRestart}
               >
-                Replay {scenario.title} [Enter / R]
+                {ru ? "Ещё раз ·" : "Replay"} {scenario.title} [Enter / R]
               </button>
               {scenario.number < 5 && (
                 <button
@@ -525,7 +530,7 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
                     onSelectScenario(`scenario-${scenario.number + 1}`)
                   }
                 >
-                  Advance to Scenario 0{scenario.number + 1}
+                  {ru ? "К сценарию 0" : "Advance to Scenario 0"}{scenario.number + 1}
                 </button>
               )}
             </div>

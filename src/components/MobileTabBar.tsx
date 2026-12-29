@@ -1,3 +1,5 @@
+// RU / EN localization
+import { useRussian } from "../language";
 import React from 'react';
 
 export type ActiveMobileTab = 'menu' | 'situation' | 'action';
@@ -19,8 +21,9 @@ export const MobileTabBar: React.FC<MobileTabBarProps> = ({
   isReady,
   selectedChoiceKey,
 }) => {
+  const ru = useRussian();
   return (
-    <nav className="mobile-tab-pill-bar" aria-label="Mobile viewport tabs">
+    <nav className="mobile-tab-pill-bar" aria-label={ru ? "Вкладки" : "Mobile viewport tabs"}>
       <div className="mobile-tab-pill-container">
         {/* Tab 1: Menu / Configuration (Sliders / Settings / Mission overview icon) */}
         <button
@@ -28,8 +31,8 @@ export const MobileTabBar: React.FC<MobileTabBarProps> = ({
           className={`mobile-tab-btn ${activeTab === 'menu' ? 'tab-btn-active' : ''}`}
           onClick={() => onSelectTab('menu')}
           onMouseEnter={onHoverTick}
-          aria-label="Menu and Mission Operations"
-          title="Menu / Config"
+          aria-label={ru ? "Меню миссии" : "Menu and Mission Operations"}
+          title={ru ? "Меню и настройки" : "Menu / Config"}
         >
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
             <line x1="4" y1="6" x2="20" y2="6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -39,7 +42,7 @@ export const MobileTabBar: React.FC<MobileTabBarProps> = ({
             <line x1="4" y1="18" x2="20" y2="18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             <circle cx="7" cy="18" r="2.5" fill="currentColor" />
           </svg>
-          <span className="mobile-tab-label">Menu</span>
+          <span className="mobile-tab-label">{ru ? "Меню" : "Menu"}</span>
         </button>
 
         {/* Tab 2: Situation (Terminal Workstation / CLI / Telemetry icon) */}
@@ -48,15 +51,15 @@ export const MobileTabBar: React.FC<MobileTabBarProps> = ({
           className={`mobile-tab-btn ${activeTab === 'situation' ? 'tab-btn-active' : ''}`}
           onClick={() => onSelectTab('situation')}
           onMouseEnter={onHoverTick}
-          aria-label="Current Situation and Terminal Logs"
-          title="Situation / Logs"
+          aria-label={ru ? "Ситуация и журнал" : "Current Situation and Terminal Logs"}
+          title={ru ? "Ситуация и журнал" : "Situation / Logs"}
         >
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
             <rect x="3" y="4" width="18" height="16" fill="none" stroke="currentColor" strokeWidth="2" />
             <polyline points="7,9 11,12 7,15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             <line x1="13" y1="15" x2="17" y2="15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
           </svg>
-          <span className="mobile-tab-label">Situation</span>
+          <span className="mobile-tab-label">{ru ? "Ситуация" : "Situation"}</span>
         </button>
 
         {/* Tab 3: Choose Answer / Action Deck (Target / Tactical Action Grid icon) */}
@@ -65,8 +68,8 @@ export const MobileTabBar: React.FC<MobileTabBarProps> = ({
           className={`mobile-tab-btn ${activeTab === 'action' ? 'tab-btn-active' : ''}`}
           onClick={() => onSelectTab('action')}
           onMouseEnter={onHoverTick}
-          aria-label="Choose Tactical Vector"
-          title="Choose Answer / Actions"
+          aria-label={ru ? "Выбор действия" : "Choose Tactical Vector"}
+          title={ru ? "Выбор ответа" : "Choose Answer / Actions"}
         >
           <div className="tab-icon-wrapper">
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -78,7 +81,7 @@ export const MobileTabBar: React.FC<MobileTabBarProps> = ({
             )}
           </div>
           <span className="mobile-tab-label">
-            {selectedChoiceKey ? `[${selectedChoiceKey}]` : 'Action'}
+            {ru && selectedChoiceKey === 'TIMEOUT' ? 'Время' : selectedChoiceKey ? `[${selectedChoiceKey}]` : (ru ? 'Ответ' : 'Action')}
           </span>
         </button>
       </div>

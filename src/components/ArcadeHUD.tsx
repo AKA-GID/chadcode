@@ -1,3 +1,5 @@
+// RU / EN localization
+import { useRussian, LanguageSwitch } from "../language";
 import React from 'react';
 import type { OperatorMetrics, Scenario } from '../types/scenario';
 import type { GamePhase } from '../hooks/useGameEngine';
@@ -41,6 +43,7 @@ export const ArcadeHUD: React.FC<ArcadeHUDProps> = ({
   onOpenByokModal,
   onHoverTick,
 }) => {
+  const ru = useRussian();
   const isCriticalTime = phase === 'ACTIVE' && timerSec <= 5;
   const formattedTime = `00:${String(Math.max(0, timerSec)).padStart(2, '0')}`;
 
@@ -51,7 +54,7 @@ export const ArcadeHUD: React.FC<ArcadeHUDProps> = ({
   const dashOffset = circumference * (1 - ratio);
 
   return (
-    <header className="arcade-hud" aria-label="Non-diegetic operator HUD">
+    <header className="arcade-hud" aria-label={ru ? "Панель оператора" : "Non-diegetic operator HUD"}>
       {/* Top Bar: Sacred Brand + Mission Metadata */}
       <div className="hud-top-row">
         <div className="hud-brand-block">
@@ -76,9 +79,9 @@ export const ArcadeHUD: React.FC<ArcadeHUDProps> = ({
             </svg>
           </div>
           <div>
-            <h1 className="hud-title">ChadCode</h1>
+            <div className="brand-line"><h1 className="hud-title">ChadCode</h1><LanguageSwitch /></div>
             <p className="hud-subtitle">
-              Target: {scenario.targetSystem} · Persona: {metrics.persona}
+              {ru ? "Цель:" : "Target:"} {scenario.targetSystem} {ru ? "· Роль:" : "· Persona:"} {metrics.persona}
             </p>
           </div>
         </div>
@@ -86,7 +89,7 @@ export const ArcadeHUD: React.FC<ArcadeHUDProps> = ({
         {/* Scenario Selector (1-5) */}
         <div className="hud-scenario-selector">
           <label htmlFor="scenario-select" className="hud-field-label">
-            Scenario:
+            {ru ? "Сценарий:" : "Scenario:"}
           </label>
           <select
             id="scenario-select"
@@ -106,9 +109,9 @@ export const ArcadeHUD: React.FC<ArcadeHUDProps> = ({
             className="hud-btn"
             onMouseEnter={onHoverTick}
             onClick={onRestart}
-            title="Reset current mission to Turn 01"
+            title={ru ? "Вернуться к первому ходу" : "Reset current mission to Turn 01"}
           >
-            Reset mission
+            {ru ? "Заново" : "Reset mission"}
           </button>
         </div>
 
@@ -123,7 +126,7 @@ export const ArcadeHUD: React.FC<ArcadeHUDProps> = ({
             <span className="byok-lock-glyph" aria-hidden="true">
               ◆
             </span>
-            <span>Custom Scenario Generator (BYOK) — Coming Soon...</span>
+            <span>{ru ? "Свой сценарий · скоро" : "Custom Scenario Generator (BYOK) — Coming Soon..."}</span>
           </button>
 
           <button
@@ -133,7 +136,7 @@ export const ArcadeHUD: React.FC<ArcadeHUDProps> = ({
             onClick={onToggleMute}
             aria-pressed={!isMuted}
           >
-            {isMuted ? 'Audio: Muted' : 'Audio: Synth On'}
+            {isMuted ? (ru ? 'Звук выкл.' : 'Audio: Muted') : (ru ? 'Звук вкл.' : 'Audio: Synth On')}
           </button>
         </div>
 
@@ -144,7 +147,7 @@ export const ArcadeHUD: React.FC<ArcadeHUDProps> = ({
           }`}
           role="timer"
           aria-live="off"
-          aria-label={`Time remaining ${timerSec} seconds`}
+          aria-label={(ru ? `Осталось ${timerSec} с` : `Time remaining ${timerSec} seconds`)}
         >
           <svg
             className="hud-timer-svg"
@@ -184,7 +187,7 @@ export const ArcadeHUD: React.FC<ArcadeHUDProps> = ({
           </svg>
           <div className="hud-timer-readout">
             <span className="hud-timer-caption">
-              {phase === 'READY' ? 'Timer (Armed)' : 'Time remaining'}
+              {phase === 'READY' ? (ru ? 'Таймер' : 'Timer (Armed)') : (ru ? 'Осталось' : 'Time remaining')}
             </span>
             <span className="hud-timer-digits">{formattedTime}</span>
           </div>
@@ -195,10 +198,10 @@ export const ArcadeHUD: React.FC<ArcadeHUDProps> = ({
       <div className="hud-constellation-row">
         <div
           className="hud-constellation-track"
-          aria-label={`Mission turn ${turnNumber} of ${totalTurns}`}
+          aria-label={(ru ? `Ход ${turnNumber} из ${totalTurns}` : `Mission turn ${turnNumber} of ${totalTurns}`)}
         >
           <span className="hud-turn-badge">
-            Turn {String(turnNumber).padStart(2, '0')} / {totalTurns}
+            {ru ? "Ход" : "Turn"} {String(turnNumber).padStart(2, '0')} / {totalTurns}
           </span>
 
           <div className="constellation-nodes">
@@ -254,9 +257,9 @@ export const ArcadeHUD: React.FC<ArcadeHUDProps> = ({
         </div>
 
         {/* Cosmetic Diegetic Telemetry Readout */}
-        <div className="hud-metrics-strip" aria-label="Diegetic operator metrics">
+        <div className="hud-metrics-strip" aria-label={ru ? "Показатели" : "Diegetic operator metrics"}>
           <div className="metric-item">
-            <span className="metric-label">Stealth:</span>
+            <span className="metric-label">{ru ? "Скрытность:" : "Stealth:"}</span>
             <span className="metric-value">{metrics.stealth}%</span>
           </div>
           <div
@@ -264,19 +267,19 @@ export const ArcadeHUD: React.FC<ArcadeHUDProps> = ({
               metrics.heat >= 60 ? 'metric-danger' : ''
             }`}
           >
-            <span className="metric-label">Heat:</span>
+            <span className="metric-label">{ru ? "Подозрение:" : "Heat:"}</span>
             <span className="metric-value">{metrics.heat}%</span>
           </div>
           <div className="metric-item">
-            <span className="metric-label">Code quality:</span>
+            <span className="metric-label">{ru ? "Качество кода:" : "Code quality:"}</span>
             <span className="metric-value">{metrics.codeQuality}%</span>
           </div>
 
           {/* Steam-Style Concept Badges Rack */}
           {scenario.concepts && scenario.concepts.length > 0 && (
-            <div className="hud-concept-rack" aria-label="Classified operational concept achievements">
+            <div className="hud-concept-rack" aria-label={ru ? "Секретные достижения" : "Classified operational concept achievements"}>
               <span className="concept-rack-label">
-                Badges: {scenario.concepts.filter(c => runUnlockedConceptIds.includes(c.id)).length}/{scenario.concepts.length}
+                {ru ? "Значки:" : "Badges:"} {scenario.concepts.filter(c => runUnlockedConceptIds.includes(c.id)).length}/{scenario.concepts.length}
               </span>
               <div className="concept-rack-badges">
                 {scenario.concepts.map((concept) => {
@@ -294,10 +297,10 @@ export const ArcadeHUD: React.FC<ArcadeHUDProps> = ({
                       }`}
                       title={
                         isUnlockedRun
-                          ? `${concept.code}: [ACQUIRED] — Classified intel (Decrypted at debrief)`
+                          ? (ru ? `${concept.code}: [ПОЛУЧЕНО] — Подробности после миссии` : `${concept.code}: [ACQUIRED] — Classified intel (Decrypted at debrief)`)
                           : isUnlockedAny
-                          ? `${concept.code}: [ARCHIVED] — Previously unlocked in dossier`
-                          : `${concept.code}: [ENCRYPTED] — ${concept.hint}`
+                          ? (ru ? `${concept.code}: [В АРХИВЕ] — Уже открыто` : `${concept.code}: [ARCHIVED] — Previously unlocked in dossier`)
+                          : (ru ? `${concept.code}: [ЗАКРЫТО] — ${concept.hint}` : `${concept.code}: [ENCRYPTED] — ${concept.hint}`)
                       }
                     >
                       {isUnlockedRun ? concept.iconGlyph : isUnlockedAny ? '◈' : '◇'}

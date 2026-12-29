@@ -1,3 +1,5 @@
+// RU / EN localization
+import { useRussian } from "../language";
 import React from 'react';
 import type { ScenarioConcept } from '../types/scenario';
 
@@ -10,6 +12,7 @@ export const ConceptUnlockToast: React.FC<ConceptUnlockToastProps> = ({
   concept,
   onDismiss,
 }) => {
+  const ru = useRussian();
   if (!concept) return null;
 
   return (
@@ -18,11 +21,11 @@ export const ConceptUnlockToast: React.FC<ConceptUnlockToastProps> = ({
       role="status"
       aria-live="polite"
       onClick={onDismiss}
-      title="Click to dismiss notification"
+      title={ru ? "Нажми, чтобы закрыть" : "Click to dismiss notification"}
     >
       <div className="toast-header-row">
         <span className="toast-badge-icon">★</span>
-        <span className="toast-badge-title">CONCEPT UNLOCKED</span>
+        <span className="toast-badge-title">{ru ? "НОВОЕ ДОСТИЖЕНИЕ" : "CONCEPT UNLOCKED"}</span>
         <button
           type="button"
           className="toast-close-btn"
@@ -30,7 +33,7 @@ export const ConceptUnlockToast: React.FC<ConceptUnlockToastProps> = ({
             e.stopPropagation();
             onDismiss();
           }}
-          aria-label="Dismiss notification"
+          aria-label={ru ? "Закрыть уведомление" : "Dismiss notification"}
         >
           [x]
         </button>
@@ -38,10 +41,10 @@ export const ConceptUnlockToast: React.FC<ConceptUnlockToastProps> = ({
 
       <div className="toast-body">
         <div className="toast-concept-tag">
-          {concept.iconGlyph} {concept.code} · CLASSIFIED DOSSIER ARTIFACT
+          {concept.iconGlyph} {concept.code} {ru ? "· СЕКРЕТНОЕ ДОСЬЕ" : "· CLASSIFIED DOSSIER ARTIFACT"}
         </div>
         <p className="toast-classified-msg">
-          Tactical principle encrypted in flight recorder. Complete mission to decrypt and reveal in final debrief.
+          {ru ? "Запись в бортовом журнале зашифрована. Заверши миссию, чтобы прочитать её." : "Tactical principle encrypted in flight recorder. Complete mission to decrypt and reveal in final debrief."}
         </p>
       </div>
 
