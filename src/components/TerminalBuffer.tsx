@@ -124,13 +124,13 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
     return () => window.clearInterval(interval);
   }, [turn.turnNumber, scenario.id, fullThinkingText, phase, onKeyClick, onStreamComplete]);
 
-  // Keep terminal scrolled to active operational prompt
+  // Start the briefing and debrief at the top. Follow the live terminal during play.
   useEffect(() => {
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollTop =
-        scrollContainerRef.current.scrollHeight;
+        phase === 'READY' || phase === 'ENDED' ? 0 : scrollContainerRef.current.scrollHeight;
     }
-  }, [turn.turnNumber, streamedChars, isStreaming, isResolving, activeOutcome, ending]);
+  }, [scenario.id, turn.turnNumber, streamedChars, phase]);
 
   const visibleThinking = fullThinkingText.slice(0, streamedChars);
 
@@ -189,7 +189,7 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
         {/* Active Turn Output */}
         {phase !== 'ENDED' && (
           <div className="terminal-active-turn">
-             {turn.turnNumber === 1 && phase === 'READY' && <p className="mission-intro">{scenario.subtitle}</p>}
+            {turn.turnNumber === 1 && phase === 'READY' && <p className="mission-intro">{scenario.subtitle}</p>}
             <div className="terminal-stage-header">{turn.title}</div>
 
             <div className="terminal-command-line">
@@ -201,6 +201,7 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
             <div className="terminal-stdout-list">
               {turn.terminalLogs.map((log, index) => {
                 const isAlert =
+                  /ТРЕВОГА|КРИТИЧНО|НАРУШЕНИЕ/.test(log) ||
                   log.includes('ALERT') ||
                   log.includes('VIOLATION') ||
                   log.includes('CRITICAL');
@@ -249,7 +250,7 @@ export const TerminalBuffer: React.FC<TerminalBufferProps> = ({
                   <span className="human-prompt-type">{ru ? "ВХОДЯЩЕЕ" : "DISPATCH"}</span>
                 </div>
                 <div className="human-prompt-body">
-                  &ldquo;{turn.humanPrompt}&rdquo;
+                  {turn.humanPrompt}
                 </div>
                 <div className="human-prompt-footer">
                   {ru ? "└── ЖДЁМ ОТВЕТА CHADCODE ────────────────────────────────" : "└── AWAITING CHADCODE EVALUATION ────────────────────────────────"}

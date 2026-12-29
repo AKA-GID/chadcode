@@ -17,6 +17,10 @@ for (const original of SCENARIO_LIST) {
       const source = original.turns[turn.turnNumber - 1];
       assert.equal(turn.timerSec, source.timerSec);
       assert.equal(turn.choices.length, 4);
+      assert.equal(turn.terminalLogs.length, source.terminalLogs.length);
+      assert.deepEqual(turn.gitDiff, source.gitDiff);
+      assert.equal(turn.command, source.command);
+      assert.equal(turn.timeoutOutcome.logOutput.length, source.timeoutOutcome.logOutput.length);
       for (const text of [turn.title, turn.thinking, turn.humanPrompt, turn.prompt, ...turn.terminalLogs]) {
         assert.match(text, /[а-яё]/i);
       }
@@ -25,7 +29,9 @@ for (const original of SCENARIO_LIST) {
         for (const key of ['severity', 'metricsDelta', 'endingId', 'nextTurn', 'conceptUnlock']) {
           assert.deepEqual(choice.outcome[key], before.outcome[key]);
         }
-        for (const text of [choice.label, choice.tacticalTag, choice.outcome.summary]) {
+        assert.equal(choice.outcome.logOutput.length, before.outcome.logOutput.length);
+        assert.equal(choice.commandPreview, before.commandPreview);
+        for (const text of [choice.label, choice.tacticalTag, choice.outcome.summary, ...choice.outcome.logOutput]) {
           assert.match(text, /[а-яё]/i);
         }
         const metrics = { ...original.initialMetrics, ...before.outcome.metricsDelta };
@@ -39,6 +45,9 @@ for (const original of SCENARIO_LIST) {
     }
     for (const ending of Object.values(ru.endings)) {
       assert.equal(ending.isVictory, original.endings[ending.id].isVictory);
+      const source = original.endings[ending.id];
+      assert.equal(ending.terminalTraceback.length, source.terminalTraceback.length);
+      assert.equal(ending.cybersecurityLessons.length, source.cybersecurityLessons.length);
       assert.match(ending.epilogue, /[а-яё]/i);
     }
   });

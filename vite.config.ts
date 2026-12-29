@@ -12,6 +12,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
+          if (id.endsWith('/src/data/ru.json')) return 'stories-ru';
           if (id.includes('/src/data/scenarios/')) return 'stories';
         },
       },
